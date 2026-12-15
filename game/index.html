@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<meta name="description" content="Twinlight Atelier: a spot-the-difference game of four hand-painted scenes. Find every difference between twin pictures before time runs out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="chip" id="chip-scene"><span class="chip-label">Scene</span><strong id="hud-scene">—</strong></div>
+      <div class="chip chip-remain" id="chip-remain">
+        <span class="chip-label">Differences left</span>
+        <strong><span id="hud-remain">7</span></strong>
+        <span id="hud-pips" aria-hidden="true"></span>
+      </div>
+      <div class="chip" id="chip-time"><span class="chip-label">Time</span><strong id="hud-time">3:00</strong></div>
+      <div class="chip" id="chip-lives"><span class="chip-label">Lives</span><strong id="hud-lives">♥♥♥</strong></div>
+      <div class="chip" id="chip-score"><span class="chip-label">Score</span><strong id="hud-score">0</strong></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-hint" class="btn btn-ghost" hidden>Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" class="btn btn-ghost" hidden>Pause</button>
+      <button id="btn-sound" class="btn btn-ghost" aria-label="Toggle sound">Sound on</button>
+      <button id="btn-menu" class="btn btn-ghost" hidden>Gallery</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="playfield" hidden>
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="dot dot-a"></span> Original</div>
+        <div class="frame" id="frame-a">
+          <canvas id="canvas-a" width="600" height="450"></canvas>
+          <canvas id="marks-a" width="600" height="450"></canvas>
+        </div>
+      </div>
+      <div class="versus" aria-hidden="true">
+        <span class="versus-ring" id="versus-ring">?</span>
+        <span class="versus-text" id="versus-text">find them all</span>
+      </div>
+      <div class="frame-wrap">
+        <div class="frame-label"><span class="dot dot-b"></span> The Twin</div>
+        <div class="frame" id="frame-b">
+          <canvas id="canvas-b" width="600" height="450"></canvas>
+          <canvas id="marks-b" width="600" height="450"></canvas>
+        </div>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="overlay"></section>
+  </main>
+
+  <footer id="bottombar">
+    <p id="status-line">Four painted scenes, each with a twin that is not quite identical.</p>
+    <p class="keys">Click either picture to mark a difference · <kbd>←↑↓→</kbd> move lens · <kbd>Tab</kbd> switch picture · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>M</kbd> mute</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
